@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio of Maryam Seyidova, UX/UI and Product Designer."
+    />
+    <title>bymaryam-portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Syne:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <!-- Fixed desktop/mobile navigation -->
+    <header class="site-header" id="site-header">
+      <nav class="nav container" aria-label="Main navigation">
+        <button class="brand route-link" data-page="home" aria-label="Go to work">
+          <span class="brand-mark">MS</span>
+          <span>MARYAM SEYIDOVA</span>
+        </button>
+
+        <div class="desktop-nav">
+          <button class="nav-link route-link" data-page="home">Work</button>
+          <button class="nav-link route-link" data-page="experience">Experience</button>
+          <button class="nav-link route-link" data-page="contact">Contact</button>
+        </div>
+
+        <div class="nav-actions">
+          <a class="button button-small desktop-only" href="mailto:maryam.seyidova@gmail.com">
+            Hire Me
+          </a>
+          <button
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Full-screen menu. JavaScript opens this below 768px. -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <button class="mobile-link route-link" data-page="home">Work</button>
+      <button class="mobile-link route-link" data-page="experience">Experience</button>
+      <button class="mobile-link route-link" data-page="contact">Contact</button>
+      <a class="button" href="mailto:maryam.seyidova@gmail.com">Hire Me</a>
+    </div>
+
+    <!-- JavaScript renders Home, Experience, Contact, and case studies here. -->
+    <main id="app"></main>
+
+    <!-- Shared footer remains visible while the main page content changes. -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <button class="brand route-link" data-page="home">
+          <span class="brand-mark footer-mark">M</span>
+          <span>MARYAM SEYIDOVA</span>
+        </button>
+        <div class="footer-nav">
+          <button class="route-link" data-page="home">Work</button>
+          <button class="route-link" data-page="experience">Experience</button>
+          <button class="route-link" data-page="contact">Contact</button>
+        </div>
+        <p>Designed by Maryam · <span id="year">2026</span></p>
+      </div>
+    </footer>
+  </body>
+</html>
