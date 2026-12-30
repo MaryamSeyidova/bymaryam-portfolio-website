@@ -484,7 +484,7 @@ const caseStudies = {
       ["motion/motion-open-day.mp4", "Open Day - Motion Graphics Animation & Sound"],
       ["motion/motion-procreate.mov", "GDA - Motion Graphic Study"],
       ["motion/ball-motion.mov", "Interactive Balls"],
-      ["motion/frankelab-maryam.mp4", "FrankenLab · Motion Design"],
+      ["motion/frankelab-maryam.mp4", "FrankenLab · Motion Design at FOCUS"],
     ],
     sections: [
       ["Shape and timing", "These studies use simple forms to test how speed, pauses, and easing change the feeling of a movement."],
@@ -1403,6 +1403,7 @@ function casePage(data) {
           <div><p class="eyebrow" style="color:var(--case-accent)">Project Overview</p><h2>${data.overviewTitle}</h2><p>${data.overview}</p>${data.action ? `<a class="button" target="_blank" rel="noreferrer" href="${data.action[1]}">${data.action[0]} →</a>` : ""}</div>
           <figure class="media-card"><div class="media-frame overview-media-frame">${overviewVisual}</div><figcaption class="card-label">${data.title} · Project Overview</figcaption></figure>
         </section>
+        ${renderDesignDecisions(data)}
         ${data.flowDiagram === "robuddy" ? `<aside class="robuddy-proof-callout" aria-label="RoBuddy proof requirement"><span aria-hidden="true">!</span><div><small>PROOF REQUIREMENT</small><p><strong>If proof is missing or unclear, RoBuddy assigns a penalty task.</strong></p></div></aside>` : ""}
         ${stats}
         ${data.flowDiagram === "gulnar" ? gulnarFlowDiagram() : data.flowDiagram === "robuddy" ? roBuddyFlowDiagram() : ""}
@@ -1694,3 +1695,200 @@ window.addEventListener("scroll", () => header.classList.toggle("scrolled", wind
 window.addEventListener("popstate", () => navigate(location.hash.slice(1) || "home", false));
 document.querySelector("#year").textContent = new Date().getFullYear();
 navigate(location.hash.slice(1) || "home", false);
+
+/* Additional design reasoning for selected projects. Original case studies remain intact. */
+function renderDesignDecisions(data) {
+  const notes = {
+  "RoBuddy": [
+    [
+      "A single task to start",
+      "robuddy/robuddy-task-start.jpg",
+      "Focus duration screen",
+      "I paired one buddy-assigned task with a timer the user can choose. This keeps the starting decision focused while preserving control over session length."
+    ],
+    [
+      "Connecting the physical and digital",
+      "robuddy/robuddy-nfc-closeup.jpg",
+      "Custom NFC tag",
+      "I designed the printed tags to open the web app with a tap, with a QR code as another entry point. The physical object gives the focus routine a tangible starting point."
+    ]
+  ],
+  "Dodo": [
+    [
+      "Four routines, one home",
+      "dodo/dodo1.png",
+      "Home task grid",
+      "I arranged Study, Break, Medication and Gym in a two-by-two grid. Colour and a distinct character help differentiate the four areas."
+    ],
+    [
+      "A playful visual language",
+      "dodo/dodo2.png",
+      "Task scheduling",
+      "I created pixel-art characters and a matching logo to carry the app’s playful identity into the routine screens and coded prototype."
+    ]
+  ],
+  "Polar Flux": [
+    [
+      "Readable action feedback",
+      "polar-flux/hud-polar-flux.png",
+      "HUD in context",
+      "I used a hard-edged visual language and a red and teal palette to distinguish interface elements and corruption health states. The HUD drew on my research into Hades."
+    ],
+    [
+      "A consistent icon system",
+      "polar-flux/3-1.png",
+      "Ability icons and portraits",
+      "I developed portraits and three ability icon sets alongside health and menu states, giving the game’s interface a consistent visual vocabulary within the nine-day deadline."
+    ]
+  ],
+  "Motion Experiments": [
+    [
+      "Timing by hand",
+      "",
+      "",
+      "I adjusted keyframes and easing manually to explore how speed and pauses change the character of a movement."
+    ],
+    [
+      "Colour and looping forms",
+      "",
+      "",
+      "I used colour shifts to mark rhythm and reshaped paths through each morph, bringing the forms back to their starting point for seamless loops."
+    ]
+  ],
+  "Book of Light": [
+    [
+      "Choosing the images",
+      "editorial/books/black-intro1.jpeg",
+      "Opening spread",
+      "I selected Rijksmuseum artworks connected by light, allowing the images to carry the narrative without explanatory text."
+    ],
+    [
+      "Pacing the sequence",
+      "editorial/books/black3.jpeg",
+      "Light shifts",
+      "I arranged the works around changes in light and darkness. The sequence leaves room for readers to pause and make their own connections."
+    ]
+  ],
+  "A to Z · Adult Standards": [
+    [
+      "Letting letters act",
+      "editorial/books/music1.jpeg",
+      "Song page 01",
+      "I varied scale, spacing and overlap to suggest the mood and movement of each track. The letterforms become the main image on each page."
+    ],
+    [
+      "One collection, distinct covers",
+      "editorial/books/music-intro1.jpeg",
+      "Book cover",
+      "I treated each of the 101 songs as an individual cover, then brought the pages together in a glue-bound book to connect the series."
+    ]
+  ],
+  "Experimental Posters": [
+    [
+      "Type as image",
+      "experimental-posters/design-r-1.png",
+      "Design R poster",
+      "I varied scale, position and contrast so letterforms could act as both headlines and graphic elements."
+    ],
+    [
+      "Changing the visual tone",
+      "experimental-posters/a1-punctuation-01.png",
+      "A1 Punctuation Print",
+      "I explored different palettes and compositions across the series, from bright announcement graphics to restrained black and white typography."
+    ]
+  ],
+  "Axe Digital Group": [
+    [
+      "Message hierarchy",
+      "axe/axe-houses-en.png",
+      "Property campaign · English",
+      "I gave the headline the first read, followed by property imagery and contact details. The Latvian version adapts the message for another language."
+    ],
+    [
+      "Adapting to the client",
+      "axe/axe-campaign-sushi.jpg",
+      "Restaurant promotion",
+      "I varied the palette and imagery for each client while keeping the offer and next step easy to find in the social layout."
+    ]
+  ],
+  "Pluto Zoo Market": [
+    [
+      "Leading with the offer",
+      "pluto-zoo-market/pluto-zoo-market.jpg",
+      "Pet-food promotion",
+      "I placed the headline first, supported it with pet and food imagery, and kept the contact action at the bottom of the layout."
+    ],
+    [
+      "A friendly tone",
+      "",
+      "",
+      "I paired rounded lettering with cream, turquoise and coral to support the approachable pet-care message. Short copy keeps the food selection and contact details clear."
+    ]
+  ],
+  "Eco Brew": [
+    [
+      "A circular mark",
+      "eco-brew/eco-brew-01.png",
+      "Brand identity",
+      "I placed a coffee bean inside a circular mark to suggest reuse and repetition. Condensed lettering gives the identity a clear presence on packaging."
+    ],
+    [
+      "Extending the palette",
+      "eco-brew/eco-brew-03.png",
+      "Cup and lid system",
+      "I carried earthy brown and botanical green across cups, lids and coasters to keep the everyday coffee ritual visually consistent."
+    ]
+  ],
+  "Elie Elie": [
+    [
+      "Reflection as a concept",
+      "elie/elie-elie-01.png",
+      "Primary signage system",
+      "I mirrored the studio name vertically and added a subtle crescent detail to connect the wordmark with photography and reflection."
+    ],
+    [
+      "A quiet editorial palette",
+      "elie/elie-elie-03.png",
+      "Gift card",
+      "I used soft blue, ivory and charcoal to keep the identity understated. Warm, direct copy gives the gift card a personal tone."
+    ]
+  ],
+    "Cat Catcher": [
+      ["HUD placement", "cat-catcher/1-1.png", "Gameplay HUD", "I positioned the health indicator in the upper-left corner and the score near the top centre to give players consistent reference points during gameplay."],
+      ["Visual direction", "cat-catcher/2.png", "Cave level", "I used rounded typography, warm colours and playful illustrations to create a cohesive storybook identity across the game."],
+      ["Pause and game-over screens", "cat-catcher/4-1.png", "Pause menu", "I used distinct panels and contrasting buttons to separate menu actions from gameplay and make the available actions easy to identify."]
+    ],
+    "Moonlake AI": [
+      ["Onboarding", "moonlake/moonlake.png", "Evaluation context", "Observation · The initial workspace offered limited guidance for getting started. Recommendation · Introduce a starter scene or guided first action to help developers understand what the tool can do."],
+      ["Asset workflow", "", "", "Observation · Generated assets required additional steps before they could be used in the existing Godot workflow. Recommendation · Explore placing generated assets directly in the Scene tree or FileSystem panel to reduce context switching."]
+    ],
+    "Slime Rancher Mobile App": [
+      ["Onboarding", "slime-rancher/6.png", "Onboarding screen", "I structured onboarding to introduce the companion app’s features progressively, helping new users understand its purpose."],
+      ["Visual consistency", "slime-rancher/4.png", "Welcome screen", "I used rounded components and expressive typography to reflect the game’s playful identity across mobile screens."],
+      ["Mobile interaction", "slime-rancher/5-2.png", "Authentication flow", "I considered touch-target size, contrast and visual hierarchy when designing the prototype’s navigation and interface components."]
+    ],
+    "GulNar Delights": [
+      ["Why I simplified the logo", "gulnar/gulnar-before-after.png", "Original and refreshed logo", "I replaced the detailed chef character with a compact pomegranate-led wordmark to improve recognition at smaller sizes, particularly for Instagram profile images and promotional graphics."],
+      ["Why the identity extends to social", "gulnar/gulnar-instagram-profile-after.png", "Refreshed Instagram profile", "The refreshed identity created a consistent visual foundation for the brand’s profile, posts and packaging applications."]
+    ]
+  };
+  const decisions = notes[data.title];
+  if (!decisions) return "";
+  return `<section class="design-notes" aria-labelledby="design-notes-title">
+    <div class="design-notes-heading">
+      <p class="eyebrow">Design notes</p>
+      <h2 id="design-notes-title">The thinking behind the work</h2>
+      <p>${data.title === "Moonlake AI" ? "Findings and recommendations from the one-to-one evaluation." : "A closer look at the choices behind the design."}</p>
+    </div>
+    <div class="design-notes-grid">
+      ${decisions.map(([title, image, caption, body], i) => `<article class="design-note">
+        ${image ? `<figure><img src="${A + image}" alt="${caption}" loading="lazy"><figcaption>${caption}</figcaption></figure>` : ""}
+        <div class="design-note-copy"><span class="design-note-number">0${i + 1} · ${data.title === "Moonlake AI" ? "Finding" : "Decision"}</span><h3>${title}</h3>
+          ${data.title === "Moonlake AI"
+            ? body.split(" Recommendation · ").map((part, index) => `<p><strong>${index ? "Recommendation" : "Observation"}</strong>${part.replace(/^Observation · /, "")}</p>`).join("")
+            : `<p><strong>Why this choice?</strong>${body}</p>`}
+        </div>
+      </article>`).join("")}
+    </div>
+  </section>`;
+}
